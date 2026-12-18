@@ -1,7 +1,4 @@
-// checkpoint B: the shared JSON contract (aituber/src/motion/one-shot-motion-contract.json)
-// is the canonical source for the Python Live side (the shared contract). This test is the
-// sync check on the JS side: it fails the moment the JSON and the hand-written JS definitions in
-// one-shot-motion.js drift apart.
+// Check that the JSON contract and JavaScript definitions stay in sync.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

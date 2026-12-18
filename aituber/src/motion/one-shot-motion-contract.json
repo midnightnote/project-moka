@@ -1,0 +1,31 @@
+{
+  "maxDurationMs": 8000,
+  "keys": ["type", "width", "speed", "cycles"],
+  "aliases": { "shake": "clone" },
+  "types": {
+    "jump": {
+      "axis": "y",
+      "xRange": [0, 0],
+      "yRange": [-1, 0],
+      "defaultWidth": 14,
+      "defaultSpeed": 3.5,
+      "basePeriodMs": 1400,
+      "maxWidth": 48,
+      "minSpeed": 0.25,
+      "maxSpeed": 20,
+      "maxCycles": 8
+    },
+    "clone": {
+      "axis": "x",
+      "xRange": [-1, 1],
+      "yRange": [0, 0],
+      "defaultWidth": 4,
+      "defaultSpeed": 18,
+      "basePeriodMs": 1800,
+      "maxWidth": 48,
+      "minSpeed": 0.25,
+      "maxSpeed": 20,
+      "maxCycles": 8
+    }
+  }
+}

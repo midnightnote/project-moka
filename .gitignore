@@ -1,0 +1,8 @@
+node_modules/
+playwright-report/
+test-results/
+__pycache__/
+_tmp_*.js
+.env
+.env.*
+!.env.example

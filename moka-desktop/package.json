@@ -1,0 +1,21 @@
+{
+  "name": "moka-desktop-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Project Moka Desktop Core (unreleased development build; not a distributable product).",
+  "scripts": {
+    "start": "electron src/main.mjs",
+    "self-check": "electron src/main.mjs --self-check",
+    "mcp": "node mcp/moka-mcp-stdio.mjs",
+    "test": "node --test tests/*.test.js",
+    "check:boundary": "node scripts/check-boundary.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "electron": "45.3.2"
+  }
+}

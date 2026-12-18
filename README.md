@@ -58,3 +58,5 @@ See the [MIT License](LICENSE), [license scope](LICENSE-SCOPE.md), [character li
 Project Moka is a character and technology project from moup world.
 
 **See the world with Moka.**
+
+> **Source import is in progress.** Only selected components are present in this repository. The desktop application and web tools cannot yet be started from this checkout.

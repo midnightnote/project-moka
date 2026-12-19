@@ -39,7 +39,7 @@ a:focus-visible{outline:3px solid #694537;outline-offset:5px}
 .entry-list{grid-template-columns:repeat(3,minmax(0,1fr));display:grid;gap:15px;list-style:none;margin:0;padding:0}
 .index-note{display:flex;flex-direction:column;gap:.3rem;text-decoration:none;background:#fdf1c9;min-height:125px;border:1px solid #9a70402c;border-radius:4px 9px 5px 6px;padding:.9rem 1rem .75rem;height:100%;box-shadow:0 7px 14px -9px #5e403278;transition:transform .16s ease,box-shadow .16s ease}
 .entry-list li:nth-child(3n+2) .index-note{background:#edf2d9}.entry-list li:nth-child(3n) .index-note{background:#f8e5dd}
-.index-note:hover{transform:translateY(-3px);box-shadow:0 10px 17px -9px #5e403278}.index-note strong{line-height:1.5;font-family:var(--serif)}.entry-tag{font-size:.7rem;color:var(--muted);margin-top:auto}
+.index-note:hover{transform:translateY(-3px);box-shadow:0 10px 17px -9px #5e403278}.index-note strong{line-height:1.5;font-family:var(--serif)}
 .back{display:inline-block;margin:0 0 .85rem;font-size:.87rem;color:#703d35}
 .entry,.page-turn{width:min(760px,100%);margin-inline:auto}.entry{padding:clamp(25px,6vw,70px);background:linear-gradient(90deg,#f0dec456,transparent 8%),repeating-linear-gradient(0deg,transparent 0 35px,#aa7b5322 35px 36px),#fff8e8}
 .entry-head{border-bottom:1px solid #ad82626b;margin:0 0 1.6rem;padding:0 0 1rem}.entry-head .label{margin:0 0 .65rem}.entry h1{line-height:1.35;font-size:clamp(1.8rem,5vw,3.15rem);margin:.22rem 0 0}

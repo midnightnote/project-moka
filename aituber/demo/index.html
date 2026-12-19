@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="./">
+  <title>Project Moka モーションデモ</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 24px; background: #f5f5f7; color: #222; }
+    main { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(300px, 380px); gap: 24px; max-width: 1040px; margin: 0 auto; }
+    #stage { width: 340px; height: 420px; margin: 0 auto; background: #fff; border: 1px solid #ddd; border-radius: 16px; overflow: hidden; }
+    .controls { background: #fff; border: 1px solid #ddd; border-radius: 16px; padding: 20px; }
+    .control-group { padding: 14px 0; border-top: 1px solid #eee; }
+    .control-group:first-of-type { border-top: 0; padding-top: 0; }
+    label { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; margin: 12px 0; }
+    label.stacked { display: block; }
+    label.stacked > span { display: block; margin-bottom: 6px; }
+    input[type="number"], select { min-width: 0; width: 100%; box-sizing: border-box; }
+    textarea { width: 100%; box-sizing: border-box; font: inherit; }
+    #model-json-input { min-height: 180px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    button { min-height: 36px; padding: 6px 12px; border: 1px solid #bbb; border-radius: 8px; background: #fff; cursor: pointer; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .hint { font-size: 13px; color: #666; line-height: 1.5; }
+    .inline-status { min-height: 1.5em; margin: 8px 0 0; font-size: 13px; color: #666; }
+    .inline-status[data-kind="error"] { color: #a00; }
+    .segment-angle-grid { display: grid; gap: 8px; margin: 8px 0 14px; }
+    .segment-angle-grid label { grid-template-columns: 74px 1fr 46px; margin: 0; }
+    .segment-angle-grid output { min-width: 42px; }
+    output { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+    pre { max-height: 220px; overflow: auto; background: #f4f4f4; padding: 12px; border-radius: 8px; font-size: 12px; }
+    #diagnostics { margin: 14px 0; padding: 10px 12px; background: #fff8d9; border: 1px solid #dfc96d; border-radius: 10px; }
+    #diagnostics summary { cursor: pointer; font-weight: 700; }
+    #diagnostics-output { max-height: 180px; margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; background: transparent; padding: 0; }
+    #diagnostics[data-status="ok"] { background: #eef9ef; border-color: #9bc69e; }
+    #diagnostics[data-status="error"] { background: #fff0f0; border-color: #d99; }
+    @media (max-width: 760px) {
+      body { padding: 12px; }
+      main { grid-template-columns: minmax(0, 1fr); }
+      main > section { min-width: 0; }
+      main > section:first-child { overflow-x: auto; }
+      .controls { padding: 12px; }
+      input[type="range"] { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main id="aituber-tool">
+    <section>
+      <h1>モーションデモ</h1>
+      <p>モカのまばたき、表情、目線などの動きをブラウザで試せます。<a href="../editor/">Webエディタ</a>で作った配置も読み込めます。</p>
+      <details id="diagnostics" open data-status="running">
+        <summary>AITuber diagnostics</summary>
+        <pre id="diagnostics-output">[boot] HTML loaded</pre>
+      </details>
+      <div id="stage" aria-label="AITuber renderer demo"></div>
+    </section>
+    <section class="controls">
+      <h2>Avatar state</h2>
+      <div class="control-group">
+        <label>mouthOpen <input data-state-key="mouthOpen" type="range" min="0" max="1" step="0.01" value="0"><span></span></label>
+        <label>headX <input data-state-key="headX" type="range" min="-0.15" max="0.15" step="0.01" value="0"><span></span></label>
+        <label>headY <input data-state-key="headY" type="range" min="-0.15" max="0.15" step="0.01" value="0"><span></span></label>
+        <label>headRotation <input data-state-key="headRotation" type="range" min="-25" max="25" step="1" value="0"><span></span></label>
+        <label>bodyRotation <input data-state-key="bodyRotation" type="range" min="-12" max="12" step="1" value="0"><span></span></label>
+        <label>speaking <input data-state-key="speaking" type="checkbox"><span></span></label>
+      </div>
+
+      <div class="control-group">
+        <h3>Blink preview</h3>
+        <label>blink <input data-state-key="blink" type="range" min="0" max="1" step="0.01" value="0"><output id="blink-value">0.00</output></label>
+        <div class="button-row">
+          <button type="button" data-blink-preset="0">blink = 0</button>
+          <button type="button" data-blink-preset="0.5">blink = 0.5</button>
+          <button type="button" data-blink-preset="1">blink = 1</button>
+          <button type="button" id="blink-once">1回瞬き</button>
+        </div>
+        <label>自動瞬き <input id="auto-blink" type="checkbox" checked><span id="auto-blink-interval-label">2〜6秒</span></label>
+        <label>スロー確認 <input id="slow-blink" type="checkbox"><span>閉じ方確認用</span></label>
+        <p class="hint">同じblink値で白目・瞳を上側からclipし、上まぶたは下方向へ移動しながらsegment単位で変形します。スロー確認をONにすると境界の動きを目視しやすくなります。</p>
+      </div>
+
+      <div class="control-group">
+        <h3>自動瞬き timing</h3>
+        <label>間隔 min (秒)<input id="blink-min-interval" type="number" min="0.5" max="10" step="0.1" value="2"><span></span></label>
+        <label>間隔 max (秒)<input id="blink-max-interval" type="number" min="0.5" max="10" step="0.1" value="6"><span></span></label>
+        <label>閉じる (ms)<input id="blink-close-ms" type="number" min="0" max="5000" step="10" value="90"><span></span></label>
+        <label>閉じたまま (ms)<input id="blink-hold-ms" type="number" min="0" max="5000" step="5" value="45"><span></span></label>
+        <label>開く (ms)<input id="blink-open-ms" type="number" min="0" max="5000" step="10" value="110"><span></span></label>
+        <label>ダブル瞬き (%)<input id="blink-double-percent" type="number" min="0" max="100" step="1" value="8"><span></span></label>
+        <div class="button-row">
+          <button type="button" id="blink-timing-apply">timingを適用</button>
+          <button type="button" id="blink-timing-reset">デフォルトに戻す</button>
+        </div>
+        <p id="blink-timing-status" class="inline-status" role="status"></p>
+      </div>
+
+      <div class="control-group">
+        <h3>Blink tuning (Simple PNG only)</h3>
+        <label>左まぶた移動量 <input data-blink-tuning="leftClosedOffsetY" type="range" min="0" max="30" step="0.1"><output data-blink-tuning-output="leftClosedOffsetY"></output></label>
+        <label>右まぶた移動量 <input data-blink-tuning="rightClosedOffsetY" type="range" min="0" max="30" step="0.1"><output data-blink-tuning-output="rightClosedOffsetY"></output></label>
+        <p class="hint">移動量の初期値は各upper_lidとlower_lidのlayout上のY差から自動算出します。ここはSimplePngRenderer固有の調整値で、共通Avatar APIには持ち出しません。</p>
+      </div>
+
+      <div class="control-group" id="lid-warp-controls">
+        <h3>Upper lid segment warp</h3>
+        <label>分割点数
+          <select id="lid-warp-point-count">
+            <option value="5">5点 / 4segment</option>
+            <option value="7">7点 / 6segment</option>
+            <option value="9">9点 / 8segment</option>
+            <option value="17">17点 / 16segment</option>
+          </select>
+          <span></span>
+        </label>
+        <label>境界 overlap (px)<input id="lid-warp-overlap-px" type="range" min="0" max="5" step="0.25"><output id="lid-warp-overlap-output"></output></label>
+        <label>閉眼 scaleY<input id="lid-warp-closed-scale-y" type="range" min="0.2" max="1" step="0.05"><output id="lid-warp-closed-scale-y-output"></output></label>
+        <h4>左目 closedAngle</h4>
+        <div id="lid-warp-left-angles" class="segment-angle-grid"></div>
+        <h4>右目 closedAngle</h4>
+        <div id="lid-warp-right-angles" class="segment-angle-grid"></div>
+        <div class="button-row">
+          <button type="button" id="lid-warp-reset">segment warpをデフォルトに戻す</button>
+        </div>
+        <p id="lid-warp-status" class="inline-status" role="status"></p>
+        <p class="hint">点はmesh頂点ではなく等間隔のclip境界です。各segmentは同じupper_lid PNGを参照し、画像中央をpivotにblink 0→1で0degからclosedAngleへ回転します。さらに閉眼へ進むほどupper lid全体をY方向へ縮小します。既定は17点 / 16segment / scaleY 0.6です。必要に応じて5点・7点・9点へその場で切り替えられます。</p>
+      </div>
+
+      <div class="control-group">
+        <h3>Editor JSONを反映</h3>
+        <label class="stacked"><span>editor右下のJSONを貼り付け</span><textarea id="model-json-input" spellcheck="false" placeholder="{ &quot;rendererType&quot;: &quot;simple-png&quot;, ... }"></textarea></label>
+        <div class="button-row">
+          <button type="button" id="model-json-apply">JSONを読み込んで反映</button>
+        </div>
+        <p id="model-json-status" class="inline-status" role="status"></p>
+      </div>
+
+      <pre id="state-output"></pre>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const panel = document.querySelector('#diagnostics');
+      const output = document.querySelector('#diagnostics-output');
+      const lines = ['[boot] HTML loaded', `[page] ${location.pathname}`];
+
+      function render() {
+        output.textContent = lines.join('\n');
+      }
+
+      function push(kind, label, detail = '') {
+        lines.push(`[${kind}] ${label}${detail ? `: ${detail}` : ''}`);
+        render();
+      }
+
+      const api = {
+        info(label, detail) { push('info', label, detail); },
+        ok(label, detail) { push('ok', label, detail); },
+        fail(label, detail) {
+          panel.dataset.status = 'error';
+          push('ERROR', label, String(detail || 'unknown error'));
+        },
+        done() {
+          if (panel.dataset.status !== 'error') panel.dataset.status = 'ok';
+        },
+      };
+      window.__aituberDiag = api;
+
+      window.addEventListener('error', (event) => {
+        api.fail('window.error', `${event.message || 'script/resource error'} @ ${event.filename || 'unknown'}:${event.lineno || 0}`);
+      });
+      window.addEventListener('unhandledrejection', (event) => {
+        const reason = event.reason?.stack || event.reason?.message || event.reason || 'unknown rejection';
+        api.fail('unhandledrejection', reason);
+      });
+
+      async function probeFetch(label, url) {
+        try {
+          const response = await fetch(url, { cache: 'no-store' });
+          const type = response.headers.get('content-type') || 'unknown';
+          if (!response.ok) {
+            api.fail(label, `HTTP ${response.status} ${type}`);
+            return;
+          }
+          api.ok(label, `HTTP ${response.status} ${type}`);
+        } catch (error) {
+          api.fail(label, error.message || error);
+        }
+      }
+
+      function probeImage(label, url) {
+        const image = new Image();
+        image.onload = () => api.ok(label, `decoded ${image.naturalWidth}x${image.naturalHeight}`);
+        image.onerror = () => api.fail(label, 'image decode/load failed');
+        image.src = `${url}?diag=${Date.now()}`;
+      }
+
+      probeFetch('character.json fetch', './character.json');
+      probeFetch('src/index.js fetch', '../src/index.js');
+      probeFetch('face_base.png fetch', '../assets/character/face_base.png');
+      probeImage('face_base.png image', '../assets/character/face_base.png');
+    })();
+  </script>
+  <script type="module" src="./demo-entry.js"></script>
+</body>
+</html>

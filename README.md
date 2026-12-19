@@ -59,4 +59,4 @@ Project Moka is a character and technology project from moup world.
 
 **See the world with Moka.**
 
-> **Source import is in progress.** The [Web editor](aituber/editor/README.md) can be run locally from this checkout. The motion demo and desktop app are not included yet.
+> **Source import is in progress.** The [Web editor](aituber/editor/README.md) can be run locally from this checkout. Try the [motion demo](https://midnightnote.github.io/project-moka/aituber/demo/) in your browser. The desktop app is not included yet.

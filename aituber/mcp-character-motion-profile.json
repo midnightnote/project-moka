@@ -1,0 +1,112 @@
+{
+  "schema": "moup.aituber.mcp-character-motion-profile",
+  "version": 1,
+  "profileId": "default",
+  "motions": {
+    "observe_screen": {
+      "label": "画面を見る",
+      "description": "視線を左右へ送り、少し前のめりに確認します。",
+      "emotion": "curious",
+      "gazeX": 0.2,
+      "gazeY": -0.08,
+      "keyframes": [
+        {"at": 0.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0},
+        {"at": 0.32, "headX": 0.008, "headY": -0.012, "headRotation": -2.0, "bodyRotation": -0.8},
+        {"at": 0.68, "headX": -0.006, "headY": -0.016, "headRotation": 1.5, "bodyRotation": 0.6},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    },
+    "observe_continuous": {
+      "label": "連続観測",
+      "description": "集中しながら左右をきょろきょろ確認します。",
+      "emotion": "curious",
+      "gazeX": -0.3,
+      "gazeY": -0.04,
+      "keyframes": [
+        {"at": 0.0, "headX": 0.0, "headY": -0.008, "headRotation": 0.0, "bodyRotation": 0.0},
+        {"at": 0.25, "headX": -0.012, "headY": -0.014, "headRotation": -2.5, "bodyRotation": -0.8},
+        {"at": 0.55, "headX": 0.014, "headY": -0.014, "headRotation": 2.5, "bodyRotation": 0.8},
+        {"at": 0.8, "headX": -0.008, "headY": -0.01, "headRotation": -1.5, "bodyRotation": -0.5},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    },
+    "pointer_click": {
+      "label": "クリック",
+      "description": "対象を見て、軽く前へタップするように反応します。",
+      "emotion": "neutral",
+      "gazeX": 0.12,
+      "gazeY": 0.05,
+      "keyframes": [
+        {"at": 0.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0},
+        {"at": 0.28, "headX": 0.008, "headY": 0.018, "headRotation": -2.0, "bodyRotation": -1.5},
+        {"at": 0.55, "headX": 0.004, "headY": -0.006, "headRotation": 1.0, "bodyRotation": 0.6},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    },
+    "pointer_drag": {
+      "label": "ドラッグ",
+      "description": "対象を運ぶように頭と体を横へ滑らせます。",
+      "emotion": "neutral",
+      "gazeX": 0.28,
+      "gazeY": 0.08,
+      "keyframes": [
+        {"at": 0.0, "headX": -0.012, "headY": 0.006, "headRotation": -1.5, "bodyRotation": -1.2},
+        {"at": 0.5, "headX": 0.022, "headY": 0.006, "headRotation": 2.5, "bodyRotation": 2.2},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    },
+    "key_input": {
+      "label": "キー操作",
+      "description": "キーを押し込むように小さく力を入れて戻ります。",
+      "emotion": "neutral",
+      "gazeX": 0.0,
+      "gazeY": 0.08,
+      "keyframes": [
+        {"at": 0.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0},
+        {"at": 0.35, "headX": 0.0, "headY": 0.022, "headRotation": 0.0, "bodyRotation": 1.8},
+        {"at": 0.7, "headX": 0.0, "headY": -0.006, "headRotation": 0.0, "bodyRotation": -0.6},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    },
+    "playbook_read": {
+      "label": "攻略本を見る",
+      "description": "手元の本を読むように視線を下げ、小さくうなずきます。",
+      "emotion": "curious",
+      "gazeX": -0.08,
+      "gazeY": 0.42,
+      "keyframes": [
+        {"at": 0.0, "headX": 0.0, "headY": 0.008, "headRotation": -2.0, "bodyRotation": 0.0},
+        {"at": 0.45, "headX": -0.006, "headY": 0.022, "headRotation": -4.0, "bodyRotation": -0.8},
+        {"at": 0.72, "headX": -0.004, "headY": 0.012, "headRotation": -2.0, "bodyRotation": 0.4},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    },
+    "playbook_write": {
+      "label": "攻略本に書く",
+      "description": "メモを書くように視線を落とし、細かく頭を動かします。",
+      "emotion": "curious",
+      "gazeX": 0.12,
+      "gazeY": 0.5,
+      "keyframes": [
+        {"at": 0.0, "headX": 0.0, "headY": 0.012, "headRotation": 2.0, "bodyRotation": 0.0},
+        {"at": 0.3, "headX": 0.01, "headY": 0.024, "headRotation": 4.0, "bodyRotation": 0.8},
+        {"at": 0.58, "headX": -0.004, "headY": 0.02, "headRotation": 1.0, "bodyRotation": -0.5},
+        {"at": 0.82, "headX": 0.008, "headY": 0.022, "headRotation": 3.0, "bodyRotation": 0.6},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    },
+    "history_review": {
+      "label": "経験を振り返る",
+      "description": "思い出すように視線を上へ外し、考え顔で首を傾けます。",
+      "emotion": "curious",
+      "gazeX": -0.28,
+      "gazeY": -0.28,
+      "keyframes": [
+        {"at": 0.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0},
+        {"at": 0.4, "headX": -0.008, "headY": -0.012, "headRotation": -5.0, "bodyRotation": -1.2},
+        {"at": 0.78, "headX": -0.004, "headY": -0.008, "headRotation": -3.0, "bodyRotation": -0.6},
+        {"at": 1.0, "headX": 0.0, "headY": 0.0, "headRotation": 0.0, "bodyRotation": 0.0}
+      ]
+    }
+  }
+}

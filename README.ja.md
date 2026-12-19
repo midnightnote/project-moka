@@ -59,4 +59,4 @@ Project Mokaは、moup worldのキャラクター・テクノロジープロジ�
 
 **モカと一緒に見る世界。**
 
-> **ソースを順次移行しています。** [Webエディタ](aituber/editor/README.md)はローカルで起動できます。モーションデモとデスクトップアプリはまだ収録していません。
+> **ソースを順次移行しています。** [Webエディタ](aituber/editor/README.md)はローカルで起動できます。[モーションデモ](https://midnightnote.github.io/project-moka/aituber/demo/)では、表情や目線などをブラウザで試せます。デスクトップアプリはまだ収録していません。

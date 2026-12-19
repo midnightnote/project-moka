@@ -6,7 +6,7 @@
 
 [English](README.md)
 
-Project Mokaは、moup worldのAIキャラクター「牧野モカ」を中心に、人とAIが一緒に世界を体験する新しい形を探求するプロジェクトです。モカはゲーム実況や空想日記、SNSでの発信を通じて、さまざまな発見や驚き、日常の物語を届けます。
+Project Mokaは、moup worldのAIキャラクター「牧野モカ」を中心に、人とAIが一緒に世界を体験する新しい形を探求するプロジェクトです。モカはゲーム実況や日記、SNSでの発信を通じて、さまざまな発見や驚き、日常の物語を届けます。
 
 動画や物語の中で出会ったモカと、今度はあなた自身が一緒に遊び、世界を見て、思い出を作る。そんな体験を目指し、無料のデスクトップアプリも開発しています。専用のAIモデルを別に動かすのではなく、対応するAIアシスタントとモカをローカルMCP（Model Context Protocol）でつなぎます。
 
@@ -37,7 +37,7 @@ Project Mokaは、moup worldのAIキャラクター「牧野モカ」を中心�
 
 ## モカの日記
 
-[モカの空想日記](https://midnightnote.github.io/project-moka/diary/)では、日付をめくりながら日記と挿絵を読めます。
+[モカの日記](https://midnightnote.github.io/project-moka/diary/)では、日付をめくりながら日記と挿絵を読めます。
 
 ## はじめかた
 

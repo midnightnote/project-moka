@@ -37,7 +37,7 @@ Windows is the first target. Support for other operating systems and AI clients 
 
 ## Moka’s diary
 
-Read [Moka’s fictional diary](https://midnightnote.github.io/project-moka/diary/), with selected illustrations and individual pages for each date.
+Read [Moka’s diary](https://midnightnote.github.io/project-moka/diary/), with selected illustrations and individual pages for each date.
 
 ## Getting started
 

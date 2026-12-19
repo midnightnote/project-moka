@@ -11,6 +11,12 @@ const permalink = /^https:\/\/www\.threads\.com\/@makinomoka_moupworld\/post\/[A
 if (!Array.isArray(manifest) || !manifest.length || new Set(manifest.map((item) => item.date)).size !== manifest.length) {
   throw new Error('Diary manifest must have unique dates');
 }
+const historical = JSON.parse(await load('diary/historical-timelines.json'));
+for (const [date,rows] of Object.entries(historical)) {
+  if (!manifest.some((item) => item.date===date) || !Array.isArray(rows) || !rows.length || rows.some((row,i) =>
+    !row || !/^(?:[01]\d|2[0-3]):[0-5]\d$/u.test(row.time) || typeof row.place!=='string' || !row.place.trim() ||
+    typeof row.event!=='string' || !row.event.trim() || (i>0 && row.time<=rows[i-1].time))) throw new Error('Invalid historical diary timeline: '+date);
+}
 // Keep curated historical entries and art metadata, and discover newly registered sources.
 const registered = new Map(manifest.map((item) => [item.date, item]));
 for (const file of await readdir(resolve(root,'content/diary'),{withFileTypes:true})) {
@@ -69,7 +75,8 @@ const entries = await Promise.all([...registered.values()].sort((a,b) => b.date.
     .filter((part) => part && !/^[-|>#]/u.test(part) && part!=='🌻牧野モカの空想日記' && part!=='🌻牧野モカ 今日の出来事')
     .map((part) => part.replace(/^🌻牧野モカ(?:の空想日記| 今日の出来事)｜/u,''));
   if (!paragraphs.length) throw new Error('No publishable diary paragraphs: '+item.date);
-  return {...item,title,paragraphs,events:eventsOf(source),label:labels.format(new Date(item.date)),month:heading.format(new Date(item.date))};
+  const events = eventsOf(source);
+  return {...item,title,paragraphs,events:events.length ? events : (historical[item.date] ?? []),label:labels.format(new Date(item.date)),month:heading.format(new Date(item.date))};
 }));
 
 const e = esc;

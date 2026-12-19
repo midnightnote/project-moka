@@ -32,6 +32,17 @@ for (const file of await readdir(resolve(root,'content/diary'),{withFileTypes:tr
   }
   registered.set(date,{date});
 }
+function eventsOf(source) {
+  const header = source.split(/^## /mu,1)[0];
+  if (!/^- `status`: `accepted`[ \t]*$/mu.test(header) || !/^- `fictional`: `true`[ \t]*$/mu.test(header)) return [];
+  const block = source.split(/^## /mu).find((section) => section.startsWith('今日の出来事\n'));
+  if (!block) return [];
+  const lines = block.trimEnd().split('\n').slice(1).filter((line) => line.trim());
+  if (lines.length<3 || !/^\|\s*時刻(?:（JST）)?\s*\|\s*場所\s*\|\s*出来事\s*\|\s*$/u.test(lines[0]) || !/^\|\s*:?-{3,}:?\s*\|\s*:?-{3,}:?\s*\|\s*:?-{3,}:?\s*\|\s*$/u.test(lines[1])) return [];
+  const rows = lines.slice(2).map((line) => line.match(/^\|\s*((?:[01]\d|2[0-3]):[0-5]\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/u));
+  if (rows.some((row,i) => !row || !row[2].trim() || !row[3].trim() || (i>0 && row[1]<rows[i-1]?.[1]))) return [];
+  return rows.map(([,time,place,event]) => ({time,place,event}));
+}
 const labels = new Intl.DateTimeFormat('ja-JP', {timeZone:'UTC',month:'long',day:'numeric',weekday:'short'});
 const heading = new Intl.DateTimeFormat('ja-JP', {timeZone:'UTC',year:'numeric',month:'long'});
 const entries = await Promise.all([...registered.values()].sort((a,b) => b.date.localeCompare(a.date)).map(async (item) => {
@@ -48,7 +59,7 @@ const entries = await Promise.all([...registered.values()].sort((a,b) => b.date.
   const first = source.split('\n',1)[0];
   const title = item.title ?? source.match(/^\*\*今日の題名：(.+?)\*\*$/m)?.[1] ?? first.match(/^# \d{4}-\d{2}-\d{2} — (.+)$/)?.[1];
   if (!title) throw new Error('Missing diary title: '+item.date);
-  // Prefer the exact diary prose section. Never display scenario tables, metadata or supplemental posts.
+  // Extract the diary prose independently of the optional fictional timeline.
   let body = source.includes('\n## モカの日記\n')
     ? source.split('\n## モカの日記\n')[1].split(/\n## /u)[0]
     : source.slice(first.length).split(/\n## /u)[0];
@@ -58,7 +69,7 @@ const entries = await Promise.all([...registered.values()].sort((a,b) => b.date.
     .filter((part) => part && !/^[-|>#]/u.test(part) && part!=='🌻牧野モカの空想日記' && part!=='🌻牧野モカ 今日の出来事')
     .map((part) => part.replace(/^🌻牧野モカ(?:の空想日記| 今日の出来事)｜/u,''));
   if (!paragraphs.length) throw new Error('No publishable diary paragraphs: '+item.date);
-  return {...item,title,paragraphs,label:labels.format(new Date(item.date)),month:heading.format(new Date(item.date))};
+  return {...item,title,paragraphs,events:eventsOf(source),label:labels.format(new Date(item.date)),month:heading.format(new Date(item.date))};
 }));
 
 const e = esc;
@@ -73,6 +84,10 @@ function figure(d, prefix, priority=false) {
   if (!d.image) return '';
   const caption = d.threads ? '<figcaption><a href="'+e(d.threads)+'">Threadsの投稿を見る <span aria-hidden="true">↗</span></a></figcaption>' : '';
   return '<figure class="photo'+(d.height>d.width?' photo--portrait':'')+'"><img src="'+prefix+'assets/'+e(d.image)+'" width="'+d.width+'" height="'+d.height+'" alt="'+e(d.alt)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async">'+caption+'</figure>';
+}
+function dayPlan(d) {
+  if (!d.events.length) return '';
+  return '<details class="day-plan"><summary>一日の流れ</summary><ol>'+d.events.map((row) => '<li><time datetime="'+e(row.time)+'">'+e(row.time)+'</time><div><strong>'+e(row.place)+'</strong><p>'+e(row.event)+'</p></div></li>').join('')+'</ol></details>';
 }
 const latest=entries[0];
 const cover = '<div class="notebook cover"><section class="cover-copy"><div class="folio">MAKINO MOKA <span>ノート 01</span></div><p class="label">モカの観察ノート</p><h1>モカの<br><em>日記</em></h1><p class="lede">ふと気になったこと。<br>帰り道で見つけた小さな発見。<br>忘れないうちに、ノートにひとこと。</p><p class="signature">'+sun+' 牧野モカ</p><a class="cover-index" href="#archive">日付から読む <span aria-hidden="true">↓</span></a></section><section class="cover-recent" aria-labelledby="latest-title"><div class="tab">最新のページ</div>'+figure(latest,'',true)+'<div class="recent-copy">'+dateTag(latest)+'<h2 id="latest-title"><a href="'+entryUrl(latest)+'">'+e(latest.title)+'</a></h2><p>'+e(latest.paragraphs[0])+'</p><a class="read" href="'+entryUrl(latest)+'">この日記を読む <span aria-hidden="true">→</span></a></div></section></div>';
@@ -89,6 +104,6 @@ await output('diary/index.html',frame('モカの日記 | Project Moka',cover+arc
 for (const [i,d] of entries.entries()) {
   const older=entries[i+1], newer=entries[i-1];
   const nav='<nav class="page-turn" aria-label="前後の日記">'+(older?'<a rel="prev" href="../'+entryUrl(older)+'"><span>← 前の日記</span>'+e(older.title)+'</a>':'<span></span>')+(newer?'<a rel="next" href="../'+entryUrl(newer)+'"><span>次の日記 →</span>'+e(newer.title)+'</a>':'<a href="../#archive"><span>日記一覧へ →</span>しおりをたどる</a>')+'</nav>';
-  const article='<a class="back" href="../#archive">← 日記一覧</a><article class="notebook entry"><header class="entry-head"><p class="label">モカの日記</p>'+dateTag(d)+'<h1>'+e(d.title)+'</h1></header>'+figure(d,'../',true)+'<div class="prose">'+d.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')+'<p class="signature">'+sun+' モカ</p></div></article>'+nav;
+  const article='<a class="back" href="../#archive">← 日記一覧</a><article class="notebook entry"><header class="entry-head"><p class="label">モカの日記</p>'+dateTag(d)+'<h1>'+e(d.title)+'</h1></header>'+figure(d,'../',true)+'<div class="prose">'+d.paragraphs.map(p=>'<p>'+e(p)+'</p>').join('')+'<p class="signature">'+sun+' モカ</p></div>'+dayPlan(d)+'</article>'+nav;
   await output('diary/'+d.date+'/index.html',frame(d.title+' | モカの日記',article,true));
 }

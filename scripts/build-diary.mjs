@@ -18,7 +18,7 @@ const entries = await Promise.all([...manifest].sort((a,b) => b.date.localeCompa
     throw new Error('Invalid diary date');
   }
   if (item.image || item.alt || item.threads) {
-    if (item.image !== item.date+'.webp' || !item.alt?.trim() || !permalink.test(item.threads)) throw new Error('Invalid diary illustration: '+item.date);
+    if (item.image !== item.date+'.webp' || !item.alt?.trim() || (item.threads !== undefined && (typeof item.threads !== 'string' || !permalink.test(item.threads)))) throw new Error('Invalid diary illustration: '+item.date);
     const image = await readFile(resolve(root,'diary/assets',item.image));
     if (image.toString('ascii',0,4)!=='RIFF' || image.toString('ascii',8,12)!=='WEBP') throw new Error('Invalid WebP: '+item.date);
     if (!Number.isInteger(item.width) || !Number.isInteger(item.height) || item.width < 1 || item.height < 1) throw new Error('Invalid image dimensions');
@@ -50,7 +50,8 @@ function frame(title, body, nested) {
 }
 function figure(d, prefix, priority=false) {
   if (!d.image) return '';
-  return '<figure class="photo'+(d.height>d.width?' photo--portrait':'')+'"><img src="'+prefix+'assets/'+e(d.image)+'" width="'+d.width+'" height="'+d.height+'" alt="'+e(d.alt)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async"><figcaption><a href="'+e(d.threads)+'">Threadsの投稿を見る <span aria-hidden="true">↗</span></a></figcaption></figure>';
+  const caption = d.threads ? '<figcaption><a href="'+e(d.threads)+'">Threadsの投稿を見る <span aria-hidden="true">↗</span></a></figcaption>' : '';
+  return '<figure class="photo'+(d.height>d.width?' photo--portrait':'')+'"><img src="'+prefix+'assets/'+e(d.image)+'" width="'+d.width+'" height="'+d.height+'" alt="'+e(d.alt)+'" '+(priority?'fetchpriority="high"':'loading="lazy"')+' decoding="async">'+caption+'</figure>';
 }
 const latest=entries[0];
 const cover = '<div class="notebook cover"><section class="cover-copy"><div class="folio">MAKINO MOKA <span>ノート 01</span></div><p class="label">モカの観察ノート</p><h1>モカの<br><em>日記</em></h1><p class="lede">ふと気になったこと。<br>帰り道で見つけた小さな発見。<br>忘れないうちに、ノートにひとこと。</p><p class="signature">'+sun+' 牧野モカ</p><a class="cover-index" href="#archive">日付から読む <span aria-hidden="true">↓</span></a></section><section class="cover-recent" aria-labelledby="latest-title"><div class="tab">最新のページ</div>'+figure(latest,'',true)+'<div class="recent-copy">'+dateTag(latest)+'<h2 id="latest-title"><a href="'+entryUrl(latest)+'">'+e(latest.title)+'</a></h2><p>'+e(latest.paragraphs[0])+'</p><a class="read" href="'+entryUrl(latest)+'">この日記を読む <span aria-hidden="true">→</span></a></div></section></div>';

@@ -28,7 +28,7 @@
           </div>
           <div class="canvas-tools">
             <button id="label-toggle-button" type="button" aria-pressed="false">パーツ名を非表示</button>
-            <label class="example-opacity-control" for="body-preview-emotion">
+            <label class="canvas-control" for="body-preview-emotion">
               <span>body preview</span>
               <select id="body-preview-emotion">
                 <option value="neutral">neutral（通常body）</option>
@@ -39,7 +39,7 @@
               </select>
               <small>表情bodyの位置調整用。runtimeと同じ表示ルールです。</small>
             </label>
-            <label class="example-opacity-control" for="neutral-body-select">
+            <label class="canvas-control" for="neutral-body-select">
               <span>通常body</span>
               <select id="neutral-body-select">
                 <option value="body_normal">normal（1枚絵・既定）</option>
@@ -47,14 +47,6 @@
                 <option value="">自動（normal優先）</option>
               </select>
               <small>neutral時に表示する体。JSONの body_root.neutralBodyPartId に保存されます。</small>
-            </label>
-            <label class="example-opacity-control" for="example-transparency-input">
-              <span>example 透過率</span>
-              <span class="example-opacity-range">
-                <input id="example-transparency-input" type="range" min="0" max="100" step="5" value="65">
-                <output id="example-transparency-value" for="example-transparency-input">65%</output>
-              </span>
-              <small>0%=不透明 / 100%=透明</small>
             </label>
           </div>
         </div>
@@ -145,8 +137,6 @@
     (() => {
       const stage = document.querySelector('#editor-stage');
       const labelToggleButton = document.querySelector('#label-toggle-button');
-      const transparencyInput = document.querySelector('#example-transparency-input');
-      const transparencyValue = document.querySelector('#example-transparency-value');
 
       labelToggleButton.addEventListener('click', () => {
         const labelsHidden = stage.classList.toggle('labels-hidden');
@@ -154,15 +144,6 @@
         labelToggleButton.setAttribute('aria-pressed', String(labelsHidden));
       });
 
-      const applyExampleTransparency = () => {
-        const transparencyPercent = Number(transparencyInput.value);
-        const opacity = Math.max(0, Math.min(1, 1 - (transparencyPercent / 100)));
-        stage.style.setProperty('--example-opacity', String(opacity));
-        transparencyValue.textContent = `${transparencyPercent}%`;
-      };
-
-      transparencyInput.addEventListener('input', applyExampleTransparency);
-      applyExampleTransparency();
     })();
   </script>
   <script type="module" src="./editor.js"></script>

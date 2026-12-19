@@ -18,7 +18,6 @@ The rights holders expressly release the images listed below under the [Project 
 - `aituber/assets/character/coat_sleeve_r.png`
 - `aituber/assets/character/ear_l.png`
 - `aituber/assets/character/ear_r.png`
-- `aituber/assets/character/example.png` — alignment reference / 配置参考画像
 - `aituber/assets/character/eye_l_iris.png`
 - `aituber/assets/character/eye_l_lower_lid.png`
 - `aituber/assets/character/eye_l_sclera.png`

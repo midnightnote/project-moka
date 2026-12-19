@@ -13,23 +13,6 @@
   },
   "parts": [
     {
-      "id": "example",
-      "parentId": null,
-      "renderType": "image",
-      "width": 300,
-      "scale": {
-        "x": 0.88,
-        "y": 0.88
-      },
-      "rotation": -5,
-      "zIndex": -1,
-      "transformOrigin": "50% 50%",
-      "asset": "/aituber/assets/character/example.png",
-      "authoringOnly": true,
-      "x": 129.73495688887422,
-      "y": -169.01565037474515
-    },
-    {
       "id": "character_root",
       "parentId": null,
       "renderType": "group",

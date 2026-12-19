@@ -19,3 +19,5 @@ MITライセンスは、権利者が同ライセンスの下で公開したソ�
 MIT permits commercial use, redistribution and closed-source modifications subject to the license notice requirements. The character license does not restrict use of MIT-licensed code alone or use with independently licensed characters.
 
 MITは、ライセンス表示等の条件の下で商用利用・再配布・改変後の非公開を認めます。キャラクター利用規約はMIT対象コードのみの利用や、別途適法に利用できるキャラクターとの組み合わせを制限しません。
+
+See the [official artwork list](ASSET-LICENSES.md) for the images expressly released under the character license. / キャラクター利用規約の対象画像は[公式画像一覧](ASSET-LICENSES.md)を参照してください。

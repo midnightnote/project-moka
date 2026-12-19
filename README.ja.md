@@ -51,7 +51,7 @@ Project Mokaは、moup worldのAIキャラクター「牧野モカ」を中心�
 
 ファンアート、動画投稿、配信、改変、商用の創作活動を広く歓迎できるよう、アプリ・MCPコードはMIT、モカのコンテンツは独自利用規約とし、対象素材を使った公開作品にはmoup worldの表記を必須とします。
 
-[MITライセンス](LICENSE)、[適用範囲](LICENSE-SCOPE.md)、[キャラクター利用規約](CHARACTER-LICENSE.md)、[ブランドガイドライン](BRAND-GUIDELINES.md) を参照してください。各ライセンスは権利者がその条件で公開した対象素材にのみ適用し、第三者素材にはそれぞれの利用条件が適用されます。
+[MITライセンス](LICENSE)、[適用範囲](LICENSE-SCOPE.md)、[キャラクター利用規約](CHARACTER-LICENSE.md)、[ブランドガイドライン](BRAND-GUIDELINES.md)、[公式画像一覧](ASSET-LICENSES.md) を参照してください。各ライセンスは権利者がその条件で公開した対象素材にのみ適用し、第三者素材にはそれぞれの利用条件が適用されます。
 
 ## moup worldについて
 

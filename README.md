@@ -51,7 +51,7 @@ Recording and video editing are not part of the desktop product. AivisSpeech and
 
 We aim to welcome fan art, videos, streaming, modifications and commercial creative use while recognizing the people who created the original work. The application and MCP code are licensed under MIT within the stated scope. Covered Moka content is governed by a separate character license requiring moup world credit for public works.
 
-See the [MIT License](LICENSE), [license scope](LICENSE-SCOPE.md), [character license](CHARACTER-LICENSE.md) and [brand guidelines](BRAND-GUIDELINES.md). Each license applies only to materials released under it by the relevant rights holders. Third-party materials retain their own terms.
+See the [MIT License](LICENSE), [license scope](LICENSE-SCOPE.md), [character license](CHARACTER-LICENSE.md), [brand guidelines](BRAND-GUIDELINES.md) and the [official artwork list](ASSET-LICENSES.md). Each license applies only to materials released under it by the relevant rights holders. Third-party materials retain their own terms.
 
 ## About moup world
 

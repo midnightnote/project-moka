@@ -80,3 +80,5 @@ To the extent permitted by applicable law, Covered Content is provided as is wit
 対象コンテンツは、法令上認められる範囲で現状のまま提供し、特定の目的への適合性を保証しません。本規約は法令上免除できない責任や制限できない権利を排除するものではありません。
 
 See [license scope](LICENSE-SCOPE.md) and [brand guidelines](BRAND-GUIDELINES.md).
+
+The images expressly covered in this repository are listed in the [official artwork list](ASSET-LICENSES.md). / このリポジトリで本規約の対象として公開する画像は[公式画像一覧](ASSET-LICENSES.md)を参照してください。

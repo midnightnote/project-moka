@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,9 +11,30 @@ const permalink = /^https:\/\/www\.threads\.com\/@makinomoka_moupworld\/post\/[A
 if (!Array.isArray(manifest) || !manifest.length || new Set(manifest.map((item) => item.date)).size !== manifest.length) {
   throw new Error('Diary manifest must have unique dates');
 }
+// Keep curated historical entries and art metadata, and discover newly registered sources.
+const registered = new Map(manifest.map((item) => [item.date, item]));
+for (const file of await readdir(resolve(root,'content/diary'),{withFileTypes:true})) {
+  if (!file.isFile() || !file.name.endsWith('.md')) continue;
+  const date = file.name.slice(0,-3);
+  if (!datePattern.test(date) || registered.has(date)) continue;
+  const raw = (await load('content/diary/'+file.name)).replaceAll('\r\n','\n');
+  const sections = raw.split(/^## /mu);
+  const header = sections[0];
+  const status = header.match(/^[-*] `status`: `([^`]+)`[ \t]*$/gmu) ?? [];
+  if (status.length!==1 || !/^[-*] `status`: `accepted`[ \t]*$/u.test(status[0])) continue;
+  const required = ['date:'+date,'episodeId:moka-diary-'+date,'fictional:true'].map((pair) => {
+    const [key,value] = pair.split(':',2);
+    return '- `'+key+'`: `'+value+'`';
+  });
+  const headerLines = header.split('\n').map((line) => line.trimEnd());
+  if (!required.every((line) => headerLines.includes(line)) || sections.filter((section) => section.startsWith('モカの日記\n')).length!==1) {
+    throw new Error('Invalid registered diary: '+date);
+  }
+  registered.set(date,{date});
+}
 const labels = new Intl.DateTimeFormat('ja-JP', {timeZone:'UTC',month:'long',day:'numeric',weekday:'short'});
 const heading = new Intl.DateTimeFormat('ja-JP', {timeZone:'UTC',year:'numeric',month:'long'});
-const entries = await Promise.all([...manifest].sort((a,b) => b.date.localeCompare(a.date)).map(async (item) => {
+const entries = await Promise.all([...registered.values()].sort((a,b) => b.date.localeCompare(a.date)).map(async (item) => {
   if (!datePattern.test(item.date) || Number.isNaN(Date.parse(item.date)) || new Date(item.date).toISOString().slice(0,10)!==item.date) {
     throw new Error('Invalid diary date');
   }

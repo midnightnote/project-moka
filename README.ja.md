@@ -35,6 +35,10 @@ Project Mokaは、moup worldのAIキャラクター「牧野モカ」を中心�
 
 最初の対象OSはWindowsです。他のOSやAIクライアントについては検証後に対応状況を案内します。
 
+## モカの日記
+
+[モカの空想日記](https://midnightnote.github.io/project-moka/diary/)では、日付をめくりながら日記と挿絵を読めます。
+
 ## はじめかた
 
 デスクトップアプリは現在未リリースです。配布可能なビルドの準備ができ次第、導入・起動・ローカルMCP接続の手順を掲載します。将来の配布先は [GitHub Releases](https://github.com/midnightnote/project-moka/releases) を予定しています。

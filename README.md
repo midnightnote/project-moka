@@ -35,6 +35,10 @@ This repository focuses on the desktop application and its local MCP integration
 
 Windows is the first target. Support for other operating systems and AI clients will be announced only after verification.
 
+## Moka’s diary
+
+Read [Moka’s fictional diary](https://midnightnote.github.io/project-moka/diary/), with selected illustrations and individual pages for each date.
+
 ## Getting started
 
 There is no public desktop application release yet. Installation and local MCP setup instructions will be added when a distributable build is ready. Future downloads will be published through [GitHub Releases](https://github.com/midnightnote/project-moka/releases).

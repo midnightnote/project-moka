@@ -49,4 +49,8 @@ The rights holders expressly release the images listed below under the [Project 
 - `assets/moka/room-background.webp`
 - `moka-desktop/assets/moka-tray.png`
 
+## Avatar layout / 描画設定
+
+- `aituber/demo/character.json` — the official Moka layout bundled with the Web editor / Webエディタの初期表示に使うモカの公式描画設定。This file is covered by the Character License v1.0, not the software license. / このファイルにはソフトウェアのライセンスではなく、キャラクター利用規約 v1.0 が適用されます。
+
 Other files are covered only when expressly identified under the applicable terms. / その他の素材は、それぞれの利用条件で明示された範囲に限ります。

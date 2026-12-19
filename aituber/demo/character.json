@@ -1,0 +1,714 @@
+{
+  "schema": "moup.aituber.simple-png-layout",
+  "version": 1,
+  "rendererType": "simple-png",
+  "schemaVersion": 1,
+  "coordinateSystem": {
+    "origin": "top-left",
+    "x": "right-positive",
+    "y": "down-positive",
+    "rotation": "degrees-clockwise",
+    "authoringPosition": "normalized-avatar-frame",
+    "serializedPosition": "css-px-in-logical-frame"
+  },
+  "parts": [
+    {
+      "id": "example",
+      "parentId": null,
+      "renderType": "image",
+      "width": 300,
+      "scale": {
+        "x": 0.88,
+        "y": 0.88
+      },
+      "rotation": -5,
+      "zIndex": -1,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/example.png",
+      "authoringOnly": true,
+      "x": 129.73495688887422,
+      "y": -169.01565037474515
+    },
+    {
+      "id": "character_root",
+      "parentId": null,
+      "renderType": "group",
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": 0,
+      "zIndex": 0,
+      "transformOrigin": "0 0",
+      "x": 170,
+      "y": 0
+    },
+    {
+      "id": "body_root",
+      "parentId": "character_root",
+      "renderType": "group",
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": 0,
+      "zIndex": 1,
+      "transformOrigin": "0 120px",
+      "x": 0,
+      "y": 155,
+      "neutralBodyPartId": "body_normal"
+    },
+    {
+      "id": "tail",
+      "parentId": "body_root",
+      "renderType": "image",
+      "width": 45,
+      "scale": {
+        "x": 1.5,
+        "y": 1.5
+      },
+      "rotation": 230,
+      "zIndex": 0,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/tail.png",
+      "x": 102,
+      "y": 84
+    },
+    {
+      "id": "neck",
+      "parentId": "body_root",
+      "renderType": "image",
+      "width": 36,
+      "scale": {
+        "x": 1,
+        "y": 1.5
+      },
+      "rotation": 0,
+      "zIndex": 3,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/neck.png",
+      "x": -27.2,
+      "y": 8.4
+    },
+    {
+      "id": "body_neutral_root",
+      "parentId": "body_root",
+      "renderType": "group",
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": 0,
+      "zIndex": 0,
+      "transformOrigin": "0 0",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "torso_base",
+      "parentId": "body_neutral_root",
+      "renderType": "image",
+      "width": 130,
+      "scale": {
+        "x": 1.2,
+        "y": 1.2
+      },
+      "rotation": 0,
+      "zIndex": 2,
+      "transformOrigin": "50% 20%",
+      "asset": "/aituber/assets/character/torso_base.png",
+      "x": -75.97522646310433,
+      "y": 15.963764206955062
+    },
+    {
+      "id": "coat_base",
+      "parentId": "body_neutral_root",
+      "renderType": "image",
+      "width": 170,
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": 0,
+      "zIndex": 1,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/coat_base.png",
+      "x": -102.986,
+      "y": 6.426
+    },
+    {
+      "id": "coat_sleeve_l",
+      "parentId": "body_neutral_root",
+      "renderType": "image",
+      "width": 60,
+      "scale": {
+        "x": 2.4,
+        "y": 2.4
+      },
+      "rotation": 0,
+      "zIndex": 5,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/coat_sleeve_l.png",
+      "x": -159.79999999999998,
+      "y": 65.1
+    },
+    {
+      "id": "coat_sleeve_r",
+      "parentId": "body_neutral_root",
+      "renderType": "image",
+      "width": 60,
+      "scale": {
+        "x": 2.6,
+        "y": 2.6
+      },
+      "rotation": 0,
+      "zIndex": 5,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/coat_sleeve_r.png",
+      "x": 80.24,
+      "y": 72.24
+    },
+    {
+      "id": "coat_front_l",
+      "parentId": "body_neutral_root",
+      "renderType": "image",
+      "width": 72,
+      "scale": {
+        "x": 2.4,
+        "y": 2.4
+      },
+      "rotation": 0,
+      "zIndex": 6,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/coat_front_l.png",
+      "x": -139.55654084418683,
+      "y": 43.973111449163525
+    },
+    {
+      "id": "coat_front_r",
+      "parentId": "body_neutral_root",
+      "renderType": "image",
+      "width": 72,
+      "scale": {
+        "x": 2.4,
+        "y": 2.4
+      },
+      "rotation": 0,
+      "zIndex": 6,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/coat_front_r.png",
+      "x": 49.28675429782312,
+      "y": 49.24123886928149
+    },
+    {
+      "id": "name_tag_draw1",
+      "parentId": "body_normal",
+      "renderType": "image",
+      "width": 20,
+      "scale": {
+        "x": 0.45,
+        "y": 0.45
+      },
+      "rotation": 0,
+      "zIndex": 10,
+      "transformOrigin": "50% 0%",
+      "asset": "/aituber/assets/character/name_tag_draw1.webp",
+      "x": 89.08,
+      "y": 69.3
+    },
+    {
+      "id": "pen",
+      "parentId": "body_neutral_root",
+      "renderType": "image",
+      "width": 8,
+      "scale": {
+        "x": 2,
+        "y": 2
+      },
+      "rotation": 0,
+      "zIndex": 9,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/pen.png",
+      "x": 51,
+      "y": 84
+    },
+    {
+      "id": "body_normal",
+      "parentId": "body_root",
+      "renderType": "image",
+      "width": 200,
+      "scale": {
+        "x": 2.2,
+        "y": 2.2
+      },
+      "rotation": 0,
+      "zIndex": 1,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/body_emotions/normal.png",
+      "x": -108.8,
+      "y": 24.528
+    },
+    {
+      "id": "body_emotion_happy",
+      "parentId": "body_root",
+      "renderType": "image",
+      "width": 220,
+      "scale": {
+        "x": 1.7,
+        "y": 1.7
+      },
+      "rotation": 0,
+      "zIndex": 1,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/body_emotions/happy.png",
+      "x": -107.50823579304492,
+      "y": -11.05961323155204
+    },
+    {
+      "id": "name_tag_draw1_happy",
+      "parentId": "body_emotion_happy",
+      "renderType": "image",
+      "width": 20,
+      "scale": {
+        "x": 0.6,
+        "y": 0.6
+      },
+      "rotation": -10,
+      "zIndex": 10,
+      "transformOrigin": "50% 0%",
+      "asset": "/aituber/assets/character/name_tag_draw1.webp",
+      "x": 90.10000000000001,
+      "y": 92.4
+    },
+    {
+      "id": "body_emotion_surprised",
+      "parentId": "body_root",
+      "renderType": "image",
+      "width": 220,
+      "scale": {
+        "x": 1.65,
+        "y": 1.65
+      },
+      "rotation": -1,
+      "zIndex": 1,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/body_emotions/surprised.png",
+      "x": -103.632,
+      "y": -22.05
+    },
+    {
+      "id": "name_tag_draw1_surprised",
+      "parentId": "body_emotion_surprised",
+      "renderType": "image",
+      "width": 20,
+      "scale": {
+        "x": 0.6,
+        "y": 0.6
+      },
+      "rotation": -10,
+      "zIndex": 10,
+      "transformOrigin": "50% 0%",
+      "asset": "/aituber/assets/character/name_tag_draw1.webp",
+      "x": 88.06,
+      "y": 92.4
+    },
+    {
+      "id": "body_emotion_curious",
+      "parentId": "body_root",
+      "renderType": "image",
+      "width": 220,
+      "scale": {
+        "x": 1.6,
+        "y": 1.6
+      },
+      "rotation": 0,
+      "zIndex": 1,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/body_emotions/curious.png",
+      "x": -101.32,
+      "y": -9.366
+    },
+    {
+      "id": "name_tag_draw1_curious",
+      "parentId": "body_emotion_curious",
+      "renderType": "image",
+      "width": 20,
+      "scale": {
+        "x": 0.6,
+        "y": 0.6
+      },
+      "rotation": -10,
+      "zIndex": 10,
+      "transformOrigin": "50% 0%",
+      "asset": "/aituber/assets/character/name_tag_draw1.webp",
+      "x": 86.02,
+      "y": 99.53999999999999
+    },
+    {
+      "id": "body_emotion_sad",
+      "parentId": "body_root",
+      "renderType": "image",
+      "width": 220,
+      "scale": {
+        "x": 1.5,
+        "y": 1.5
+      },
+      "rotation": 0,
+      "zIndex": 1,
+      "transformOrigin": "50% 15%",
+      "asset": "/aituber/assets/character/body_emotions/sad.png",
+      "x": -112.84599999999999,
+      "y": 26.46
+    },
+    {
+      "id": "name_tag_draw1_sad",
+      "parentId": "body_emotion_sad",
+      "renderType": "image",
+      "width": 20,
+      "scale": {
+        "x": 0.6,
+        "y": 0.6
+      },
+      "rotation": -5,
+      "zIndex": 10,
+      "transformOrigin": "50% 0%",
+      "asset": "/aituber/assets/character/name_tag_draw1.webp",
+      "x": 96.89999999999999,
+      "y": 73.5
+    },
+    {
+      "id": "head_root",
+      "parentId": "character_root",
+      "renderType": "group",
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": 0,
+      "zIndex": 20,
+      "transformOrigin": "0 90px",
+      "x": -4.998,
+      "y": 9.996
+    },
+    {
+      "id": "hair_back",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 156,
+      "scale": {
+        "x": 1.2,
+        "y": 1.2
+      },
+      "rotation": 5,
+      "zIndex": 1,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/hair_back.png",
+      "x": -85,
+      "y": 28.770000000000003
+    },
+    {
+      "id": "ear_l",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 58,
+      "scale": {
+        "x": 2,
+        "y": 2
+      },
+      "rotation": 0,
+      "zIndex": 11,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/ear_l.png",
+      "x": -116.62,
+      "y": 71.4
+    },
+    {
+      "id": "ear_r",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 58,
+      "scale": {
+        "x": 2,
+        "y": 2
+      },
+      "rotation": 0,
+      "zIndex": 11,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/ear_r.png",
+      "x": 47.6,
+      "y": 79.8
+    },
+    {
+      "id": "face_base",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 126,
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": -5,
+      "zIndex": 3,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/face_base.png",
+      "x": -66.912,
+      "y": 30.45
+    },
+    {
+      "id": "eye_l_sclera",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 32,
+      "scale": {
+        "x": 1.2,
+        "y": 1.2
+      },
+      "rotation": 0,
+      "zIndex": 5,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_l_sclera.png",
+      "x": -44.2,
+      "y": 111.30000000000001
+    },
+    {
+      "id": "eye_r_sclera",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 32,
+      "scale": {
+        "x": 1.2,
+        "y": 1.2
+      },
+      "rotation": 0,
+      "zIndex": 5,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_r_sclera.png",
+      "x": 3.4,
+      "y": 111.30000000000001
+    },
+    {
+      "id": "eye_l_iris",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 19,
+      "scale": {
+        "x": 1.08,
+        "y": 1.1
+      },
+      "rotation": -1,
+      "zIndex": 6,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_l_iris.png",
+      "x": -37.4,
+      "y": 112.56
+    },
+    {
+      "id": "eye_r_iris",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 19,
+      "scale": {
+        "x": 1.08,
+        "y": 1.1
+      },
+      "rotation": 1,
+      "zIndex": 6,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_r_iris.png",
+      "x": 9.52,
+      "y": 112.56
+    },
+    {
+      "id": "eye_l_upper_lid",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 34,
+      "scale": {
+        "x": 1.18,
+        "y": 1.18
+      },
+      "rotation": -4.5,
+      "zIndex": 7,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_l_upper_lid.png",
+      "x": -48.62,
+      "y": 106.47
+    },
+    {
+      "id": "eye_r_upper_lid",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 34,
+      "scale": {
+        "x": 1.18,
+        "y": 1.18
+      },
+      "rotation": 4.5,
+      "zIndex": 7,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_r_upper_lid.png",
+      "x": 4.998,
+      "y": 106.47
+    },
+    {
+      "id": "eye_l_lower_lid",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 31,
+      "scale": {
+        "x": 0.8,
+        "y": 0.8
+      },
+      "rotation": 0,
+      "zIndex": 6,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_l_lower_lid.png",
+      "x": -44.2,
+      "y": 121.38
+    },
+    {
+      "id": "eye_r_lower_lid",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 31,
+      "scale": {
+        "x": 0.8,
+        "y": 0.8
+      },
+      "rotation": 0,
+      "zIndex": 6,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eye_r_lower_lid.png",
+      "x": 3.4,
+      "y": 121.38
+    },
+    {
+      "id": "eyebrow_l",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 25,
+      "scale": {
+        "x": 1.2,
+        "y": 1.4
+      },
+      "rotation": -9,
+      "zIndex": 8,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eyebrow_l.png",
+      "x": -43.35,
+      "y": 96.60000000000001
+    },
+    {
+      "id": "eyebrow_r",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 25,
+      "scale": {
+        "x": -1.2,
+        "y": 1.4
+      },
+      "rotation": 9,
+      "zIndex": 8,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/eyebrow_r.png",
+      "x": 7.82,
+      "y": 96.60000000000001
+    },
+    {
+      "id": "nose",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 10,
+      "scale": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rotation": -5,
+      "zIndex": 8,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/nose.png",
+      "x": -8.84,
+      "y": 132.3
+    },
+    {
+      "id": "mouth",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 26,
+      "scale": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "rotation": 0,
+      "zIndex": 8,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/mouth.png",
+      "x": -17,
+      "y": 142.8
+    },
+    {
+      "id": "glasses",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 96,
+      "scale": {
+        "x": 1.27,
+        "y": 1.45
+      },
+      "rotation": 0,
+      "zIndex": 11,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/glasses.png",
+      "x": -52.7,
+      "y": 92.4
+    },
+    {
+      "id": "hair_front_layer",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 150,
+      "scale": {
+        "x": 1,
+        "y": 1
+      },
+      "rotation": 0,
+      "zIndex": 11,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/hair_front_layer.png",
+      "x": -79.084,
+      "y": 24.99
+    },
+    {
+      "id": "hair_front",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 150,
+      "scale": {
+        "x": 1.2,
+        "y": 1.1
+      },
+      "rotation": 0,
+      "zIndex": 10,
+      "transformOrigin": "50% 50%",
+      "asset": "/aituber/assets/character/hair_front.png",
+      "x": -79.798,
+      "y": 25.2
+    },
+    {
+      "id": "flower",
+      "parentId": "head_root",
+      "renderType": "image",
+      "width": 60,
+      "scale": {
+        "x": 1.2,
+        "y": 1.2
+      },
+      "rotation": 0,
+      "zIndex": 12,
+      "transformOrigin": "50% 80%",
+      "asset": "/aituber/assets/character/flower.png",
+      "x": -25.5,
+      "y": -4.158
+    }
+  ]
+}

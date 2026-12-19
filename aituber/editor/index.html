@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="./">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Project Moka Webエディタ</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-layout="../demo/character.json">
+  <main id="aituber-tool">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Project Moka</p>
+        <h1>Webエディタ</h1>
+        <p>モカのパーツを動かして、配置や表情を確認できます。編集結果はJSONで保存できます。</p>
+      </div>
+      <p id="status" class="status" role="status">読み込み中…</p>
+    </header>
+
+    <section class="workspace" aria-label="AITuber layout authoring workspace">
+      <div class="canvas-card">
+        <div class="card-heading">
+          <div>
+            <h2>編集キャンバス</h2>
+            <p>パーツをドラッグ。座標は内部ではframe比率で保持します。</p>
+          </div>
+          <div class="canvas-tools">
+            <button id="label-toggle-button" type="button" aria-pressed="false">パーツ名を非表示</button>
+            <label class="example-opacity-control" for="body-preview-emotion">
+              <span>body preview</span>
+              <select id="body-preview-emotion">
+                <option value="neutral">neutral（通常body）</option>
+                <option value="happy">happy</option>
+                <option value="surprised">surprised</option>
+                <option value="curious">curious</option>
+                <option value="sad">sad</option>
+              </select>
+              <small>表情bodyの位置調整用。runtimeと同じ表示ルールです。</small>
+            </label>
+            <label class="example-opacity-control" for="neutral-body-select">
+              <span>通常body</span>
+              <select id="neutral-body-select">
+                <option value="body_normal">normal（1枚絵・既定）</option>
+                <option value="body_neutral_root">旧neutral（パーツ合成）</option>
+                <option value="">自動（normal優先）</option>
+              </select>
+              <small>neutral時に表示する体。JSONの body_root.neutralBodyPartId に保存されます。</small>
+            </label>
+            <label class="example-opacity-control" for="example-transparency-input">
+              <span>example 透過率</span>
+              <span class="example-opacity-range">
+                <input id="example-transparency-input" type="range" min="0" max="100" step="5" value="65">
+                <output id="example-transparency-value" for="example-transparency-input">65%</output>
+              </span>
+              <small>0%=不透明 / 100%=透明</small>
+            </label>
+          </div>
+        </div>
+        <div class="stage-shell">
+          <div id="editor-stage" class="stage" aria-label="パーツ編集キャンバス"></div>
+        </div>
+      </div>
+
+      <aside class="controls-card">
+        <h2>選択パーツ</h2>
+        <label>part
+          <select id="part-select"></select>
+        </label>
+        <div class="two-cols">
+          <label>x (normalized)<input id="x-input" type="number" step="0.001"></label>
+          <label>y (normalized)<input id="y-input" type="number" step="0.001"></label>
+        </div>
+        <div class="two-cols">
+          <label>scale X<input id="scale-x-input" type="number" step="0.05"></label>
+          <label>scale Y<input id="scale-y-input" type="number" step="0.05"></label>
+        </div>
+        <div class="two-cols">
+          <label>rotation<input id="rotation-input" type="number" step="1"></label>
+          <label>zIndex<input id="z-input" type="number" step="1"></label>
+        </div>
+        <label>parentId
+          <select id="parent-input"></select>
+        </label>
+        <label>transformOrigin<input id="origin-input" type="text" placeholder="50% 50%"></label>
+        <label id="asset-row">asset<textarea id="asset-input" rows="3"></textarea></label>
+        <div class="actions apply-actions">
+          <button id="apply-button" type="button">選択パーツに適用</button>
+        </div>
+        <p class="hint">フォームの値は「選択パーツに適用」でまとめて反映します。ドラッグ操作だけは即時反映です。parentのscale / rotationがある場合も、ドラッグ差分を逆変換してローカル座標へ戻します。scale Xを負値にすると左右反転できます。</p>
+
+        <hr>
+        <h2>グループ調整</h2>
+        <p class="hint">下のSimplePngRenderer previewを見ながら、顔全体または左右の目カテゴリをまとめて移動・回転します。適用するとJSONへ即時反映します。</p>
+        <label>target
+          <select id="group-target">
+            <option value="head">顔全体 (head_root)</option>
+            <option value="eye_l">左目 (eye_l_*)</option>
+            <option value="eye_r">右目 (eye_r_*)</option>
+          </select>
+        </label>
+        <div class="two-cols">
+          <label>横移動 ΔX(px)<input id="group-dx" type="number" step="1" value="0"></label>
+          <label>縦移動 ΔY(px)<input id="group-dy" type="number" step="1" value="0"></label>
+        </div>
+        <label>回転 Δdeg<input id="group-rotation" type="number" step="1" value="0"></label>
+        <div class="actions apply-actions">
+          <button id="group-apply-button" type="button">グループ変換を適用</button>
+          <button id="eye-root-reset-button" type="button">左右の目をhead_rootへ戻す</button>
+        </div>
+        <p class="hint">`eye_l_root` / `eye_r_root` が存在する場合、見た目の位置・回転・scaleを維持したまま配下パーツを `head_root` 直下へ戻し、eye rootを削除します。</p>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <div class="canvas-card">
+        <div class="card-heading">
+          <div>
+            <h2>SimplePngRenderer 再現preview</h2>
+            <p>右のJSONをそのまま rendererへ渡した結果です。</p>
+          </div>
+        </div>
+        <div class="stage-shell">
+          <div id="renderer-preview" class="stage" aria-label="SimplePngRenderer preview"></div>
+        </div>
+      </div>
+
+      <div class="json-card">
+        <div class="card-heading">
+          <div>
+            <h2>JSON</h2>
+            <p>`rendererType` / `schemaVersion` とnormalized authoring metadataを保持します。</p>
+          </div>
+          <div class="actions">
+            <button id="copy-button" type="button">コピー</button>
+            <button id="import-button" type="button">JSONを読込</button>
+          </div>
+        </div>
+        <textarea id="json-output" class="json-output" spellcheck="false"></textarea>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const stage = document.querySelector('#editor-stage');
+      const labelToggleButton = document.querySelector('#label-toggle-button');
+      const transparencyInput = document.querySelector('#example-transparency-input');
+      const transparencyValue = document.querySelector('#example-transparency-value');
+
+      labelToggleButton.addEventListener('click', () => {
+        const labelsHidden = stage.classList.toggle('labels-hidden');
+        labelToggleButton.textContent = labelsHidden ? 'パーツ名を表示' : 'パーツ名を非表示';
+        labelToggleButton.setAttribute('aria-pressed', String(labelsHidden));
+      });
+
+      const applyExampleTransparency = () => {
+        const transparencyPercent = Number(transparencyInput.value);
+        const opacity = Math.max(0, Math.min(1, 1 - (transparencyPercent / 100)));
+        stage.style.setProperty('--example-opacity', String(opacity));
+        transparencyValue.textContent = `${transparencyPercent}%`;
+      };
+
+      transparencyInput.addEventListener('input', applyExampleTransparency);
+      applyExampleTransparency();
+    })();
+  </script>
+  <script type="module" src="./editor.js"></script>
+</body>
+</html>
